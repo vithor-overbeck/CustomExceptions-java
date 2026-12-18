@@ -1,43 +1,55 @@
 
-void main() throws ParseException{
-    Scanner sc = new Scanner(System.in);
-    SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Scanner;
 
-    IO.print("Room number: ");
-    int number = sc.nextInt();
+public class Main {
 
-    IO.print("Checkin date (dd/MM/yyyy): ");
-    Date checkIn = sdf.parse(sc.next());
+    public static void main(String[] args) throws ParseException {
 
-    IO.print("Checkin date (dd/MM/yyyy): ");
-    Date checkOut = sdf.parse(sc.next());
+        Scanner sc = new Scanner(System.in);
 
-    if (!checkOut.after(checkIn)){
-        IO.print("Error in reservation : Check-out date must be after check-in date");
+        SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
+        sdf.setLenient(false);
+
+        System.out.print("Room number: ");
+        int number = Integer.parseInt(sc.nextLine());
+
+        System.out.print("Check-in date (dd/MM/yyyy): ");
+        Date checkIn = sdf.parse(sc.nextLine());
+
+        System.out.print("Check-out date (dd/MM/yyyy): ");
+        Date checkOut = sdf.parse(sc.nextLine());
+
+        if (!checkOut.after(checkIn)) {
+            System.out.println(
+                    "Error in reservation: Check-out date must be after check-in date"
+            );
+        } else {
+
+            Reservation reservation = new Reservation(number, checkIn, checkOut);
+
+            System.out.println("Reservation: " + reservation);
+            System.out.println();
+
+            System.out.println("Enter date to update the reservation:");
+
+            System.out.print("Check-in date (dd/MM/yyyy): ");
+            checkIn = sdf.parse(sc.nextLine());
+
+            System.out.print("Check-out date (dd/MM/yyyy): ");
+            checkOut = sdf.parse(sc.nextLine());
+
+            String error = reservation.updateDates(checkIn, checkOut);
+
+            if (error != null) {
+                System.out.println("Error in reservation: " + error);
+            } else {
+                System.out.println("Reservation: " + reservation);
+            }
+        }
+
+        sc.close();
     }
-    else {
-        Reservation reservation = new Reservation(number, checkIn, checkOut);
-        IO.print("Reservation: " + reservation);
-        IO.println();
-
-        IO.println("Enter date to  update the reservation: ");
-        IO.print("Check-in date (dd/MM/yyyy): ");
-        checkIn = sdf.parse(sc.next());
-        IO.print("Check-out date (dd/MM/yyyy): ");
-        checkOut = sdf.parse(sc.next());
-
-        Date now = new Date();
-            if (checkIn.before(now) || checkOut.before(now)){
-                IO.println("Error in reservation : Reservation dates for update must be future dates");
-            }
-            else if (!checkOut.after(checkIn)){
-                IO.println("Error in reservation: Check-out date must be after check-in date");
-            }
-            else{
-                reservation.updateDates(checkIn, checkOut);
-                IO.println("Reservation: " + reservation);
-            }
-    }
-
-    sc.close();
 }
