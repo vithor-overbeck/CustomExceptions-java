@@ -1,9 +1,40 @@
-# Exceções Personalizadas em Java
+# Custom Exceptions in Java
 
-Este projeto foi desenvolvido como parte dos meus estudos em Java, com o objetivo de praticar o tratamento de exceções personalizadas e validações de regras de negócio.
+This repository contains practical Java exercises developed to study and apply custom exceptions, exception handling, input validation, and object-oriented programming.
 
-O exercício consiste em desenvolver um sistema de reservas de quartos, permitindo informar o número do quarto, as datas de check-in e check-out, calcular a duração da reserva e realizar atualizações nas datas.
+## Projects
 
-Durante o desenvolvimento, foram exploradas diferentes abordagens para tratar situações inválidas, evoluindo até a implementação de uma exceção personalizada utilizando a classe `RuntimeException`, permitindo criar mensagens específicas para cada regra de validação.
+### 1. Room Reservation
 
-O projeto apresenta três versões da solução, registradas no histórico de commits, demonstrando a evolução da implementação e o aprendizado ao longo do desenvolvimento.
+A room reservation system that allows users to create reservations, calculate their duration, and update check-in and check-out dates.
+
+This exercise demonstrates the evolution of exception-handling practices through three different implementations:
+
+- **Very Bad Solution:** An initial implementation with poor exception-handling practices.
+- **Bad Solution:** An improved implementation that still has some design limitations.
+- **Good Solution:** A more organized implementation using a custom exception to handle validation errors.
+
+### 2. Bank Account Management
+
+A bank account system that allows users to deposit and withdraw money while enforcing business rules.
+
+This exercise focuses on:
+
+- Custom unchecked exceptions using `RuntimeException`.
+- Deposit and withdrawal validation.
+- Withdrawal limit enforcement.
+- Balance validation.
+- Object-oriented programming and encapsulation.
+
+## Technologies and Concepts
+
+- Java
+- Object-Oriented Programming (OOP)
+- Custom Exceptions
+- Exception Handling
+- Input Validation
+- Business Rules
+
+## Purpose
+
+The purpose of this repository is to document my learning progress in Java through practical exercises, exploring different implementations and improving code quality, organization, and exception-handling practices.
